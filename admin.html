@@ -81,6 +81,7 @@
         <button class="pnx-admin-nav-item is-active" type="button" data-section="overview"><span>01</span> Overview</button>
         <button class="pnx-admin-nav-item" type="button" data-section="members"><span>02</span> Member Approval</button>
         <button class="pnx-admin-nav-item" type="button" data-section="teams"><span>03</span> Team Management</button>
+        <button class="pnx-admin-nav-item" type="button" data-section="recruitment"><span>04</span> Recruitment <b class="pnx-admin-unread" id="recruitment-sidebar-count" hidden></b></button>
         <button class="pnx-admin-nav-item" type="button" data-section="tournaments"><span>04</span> Tournament Hub <b class="pnx-admin-unread" id="tournament-sidebar-unread" hidden></b></button>
         <button class="pnx-admin-nav-item" type="button" data-section="updates"><span>05</span> Latest Updates</button>
         <button class="pnx-admin-nav-item" type="button" data-section="sponsors"><span>06</span> Sponsors</button>
@@ -168,7 +169,24 @@
           </div>
         </section>
 
-<section id="tournaments-section" class="pnx-admin-section" hidden aria-labelledby="tournaments-title">
+
+        <section id="recruitment-section" class="pnx-admin-section" hidden aria-labelledby="recruitment-title">
+          <div class="pnx-section-heading pnx-team-section-heading"><div><p class="pnx-admin-kicker">04 / TALENT & OPERATIONS</p><h2 id="recruitment-title">RECRUITMENT CENTER</h2><p>Review player and staff applications, leave internal notes and update each applicant's progress.</p></div><button class="pnx-refresh-btn" id="refresh-recruitment" type="button">↻ REFRESH APPLICATIONS</button></div>
+          <p id="recruitment-admin-message" class="pnx-member-review-message" role="status">Loading applications…</p>
+          <div class="pnx-membership-filters" role="group" aria-label="Filter recruitment applications">
+            <button type="button" data-recruit-filter="all" aria-pressed="true">ALL <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="players" aria-pressed="false">PLAYERS <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="staff" aria-pressed="false">STAFF <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="pending" aria-pressed="false">PENDING <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="reviewing" aria-pressed="false">REVIEWING <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="interview" aria-pressed="false">INTERVIEW <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="accepted" aria-pressed="false">ACCEPTED <span data-recruit-count>0</span></button>
+            <button type="button" data-recruit-filter="rejected" aria-pressed="false">REJECTED <span data-recruit-count>0</span></button>
+          </div>
+          <div class="pnx-account-search"><label for="recruitment-search">SEARCH APPLICANTS</label><input id="recruitment-search" type="search" placeholder="Name, Riot ID, role or division…" autocomplete="off"><span id="recruitment-result-count">—</span></div>
+          <div id="admin-recruitment-list" class="pnx-admin-member-list"><p class="pnx-recent-empty">Loading applications…</p></div>
+        </section>
+        <section id="tournaments-section" class="pnx-admin-section" hidden aria-labelledby="tournaments-title">
           <div id="tournament-entry-alert" class="pnx-member-review-message" role="status" hidden><span id="tournament-entry-alert-message"></span><button id="tournament-entry-alert-dismiss" class="pnx-text-action" type="button">DISMISS</button></div>
           <div class="pnx-section-heading pnx-team-section-heading"><div><p class="pnx-admin-kicker">04 / COMPETITIVE EVENTS</p><h2 id="tournaments-title">TOURNAMENT HUB</h2><p>Every event has its own entry review, approved lineup, details and match controls.</p></div><div class="pnx-tournament-heading-actions"><button class="button" id="tournament-create-toggle" type="button" aria-expanded="false">+ CREATE A TOURNAMENT</button><button class="pnx-refresh-btn" id="tournament-admin-refresh" type="button">↻ REFRESH EVENTS</button></div></div>
           <p id="tournament-admin-message" class="pnx-member-review-message" role="status">Loading tournament tools…</p>
