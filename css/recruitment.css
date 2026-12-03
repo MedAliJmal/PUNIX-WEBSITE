@@ -2,3 +2,11 @@
 #staff-detail-fields{display:grid;gap:2px}
 #staff-detail-fields label{display:block}
 .recruit-divisions article:last-child{border-color:#51452f}
+
+.recruit-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.recruit-choice-btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 16px;text-align:left;background:#0c1114;border:1px solid rgba(255,255,255,.13);color:#eef1ed;cursor:pointer;transition:border-color .2s,background .2s}
+.recruit-choice-btn span{font:800 9px/1.2 Inter,Arial,sans-serif;letter-spacing:1.5px;color:#b99b62}
+.recruit-choice-btn strong{font:900 17px/1.2 Inter,Arial,sans-serif;letter-spacing:.3px}
+.recruit-choice-btn small{font:500 11px/1.5 Inter,Arial,sans-serif;color:#9ba5a4}
+.recruit-choice-btn:hover,.recruit-choice-btn.is-active{border-color:#c4a56b;background:rgba(196,165,107,.09)}
+@media(max-width:520px){.recruit-choice{grid-template-columns:1fr}.recruit-choice-btn{padding:15px}}
