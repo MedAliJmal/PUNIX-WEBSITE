@@ -22,7 +22,7 @@
  };
  let user=null;
  function say(text,error=false){message.textContent=text;message.className=error?'recruit-message-error':'recruit-message-success';}
- function updateDivision(){const staff=$('division').value==='staff';$('player-fields').hidden=staff;$('staff-fields').hidden=!staff;renderStaffDetails();}
+ function updateDivision(){const staff=$('division').value==='staff';$('player-fields').hidden=staff;$('staff-fields').hidden=!staff;document.querySelectorAll('[data-application-type]').forEach(item=>{const active=item.dataset.applicationType===(staff?'staff':'player')&&Boolean($('division').value);item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});renderStaffDetails();}
  function renderStaffDetails(){
   const target=$('staff-detail-fields'); if(!target)return;
   const fields=detailFields[$('staff-position').value]||[];
@@ -35,7 +35,7 @@
   if(!data.length){$('application-list').textContent='You have not submitted an application yet.';return;}
   $('application-list').innerHTML=data.map(a=>'<div class="application-row"><div><strong>'+esc(divisions[a.division]||a.division)+(a.staff_position?' · '+esc(positions[a.staff_position]||a.staff_position):'')+'</strong><small>'+new Date(a.created_at).toLocaleDateString()+'</small></div><span class="application-status">'+esc(statusLabels[a.status]||a.status)+'</span></div>').join('');
  }
- document.querySelectorAll('[data-application-type]').forEach(button=>button.addEventListener('click',()=>{const type=button.dataset.applicationType;$('division').value=type==='staff'?'staff':'valorant_male_academy';document.querySelectorAll('[data-application-type]').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});updateDivision();$('division').focus();}));
+ document.querySelectorAll('[data-application-type]').forEach(button=>button.addEventListener('click',()=>{$('division').value=button.dataset.applicationType==='staff'?'staff':'valorant_male_academy';updateDivision();$('division').focus();}));
  $('division').addEventListener('change',updateDivision);
  $('staff-position').addEventListener('change',renderStaffDetails);
  db.auth.getSession().then(async({data,error})=>{user=data?.session?.user||null;if(error||!user){state.textContent='Sign in to your PUNIX account to apply.';signin.hidden=false;return;}state.textContent='SIGNED IN · '+(user.email||'PUNIX MEMBER');form.hidden=false;await loadApplications();});
