@@ -164,3 +164,65 @@
 .profile-recruit-button:hover{border-color:var(--gold);background:rgba(201,164,91,.08);transform:translateY(-2px)}
 @media(max-width:760px){.profile-recruit-cta{grid-template-columns:1fr}.profile-recruit-actions{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.profile-recruit-actions{grid-template-columns:1fr}.profile-recruit-button{min-height:78px}}
+
+
+/* ── PUNIX MEMBER AREA / unified layout system ── */
+.profile-page{background:#090c10;color:#f1f0e9}
+.profile-shell{width:min(1240px,calc(100% - 48px));padding:54px 0 64px}
+.profile-heading{padding:0 0 28px;margin:0 0 24px;border-bottom:1px solid rgba(255,255,255,.1);align-items:flex-end}
+.profile-heading .eyebrow{margin:0;color:#c9a45f;font-size:10px;letter-spacing:2px}
+.profile-heading h1{font-size:clamp(48px,6vw,76px);line-height:.88;margin:15px 0 12px}
+.profile-lead{max-width:520px;color:#a5afb2;font-size:12px}
+.member-status{border-color:rgba(201,164,95,.3);background:rgba(201,164,95,.05);color:#d8c18f}
+.status-dot{background:#c9a45f;box-shadow:0 0 12px rgba(201,164,95,.45)}
+.profile-recruit-cta{grid-template-columns:minmax(230px,.85fr) minmax(0,1.15fr);gap:30px;margin:0 0 24px;padding:26px 28px;border:1px solid rgba(201,164,95,.28);background:linear-gradient(110deg,#171a1d 0%,#111519 55%,#0e1215 100%);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.profile-recruit-copy .panel-kicker{font-size:9px;letter-spacing:1.8px;color:#c9a45f}
+.profile-recruit-copy h2{font:900 clamp(26px,3vw,38px)/.98 'Barlow Condensed',sans-serif;letter-spacing:.2px;margin:0 0 10px}
+.profile-recruit-copy>p:last-child{max-width:340px;font-size:11px;line-height:1.7;color:#a5afb2}
+.profile-recruit-actions{gap:10px}
+.profile-recruit-button{min-height:104px;padding:17px 18px;border:1px solid #343a40;background:#0a0e12;gap:12px}
+.profile-recruit-button span{font-size:8px;letter-spacing:1.7px;color:#c9a45f}
+.profile-recruit-button strong{font:800 18px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.8px}
+.profile-recruit-button:hover{border-color:#c9a45f;background:linear-gradient(120deg,rgba(201,164,95,.13),rgba(201,164,95,.025))}
+.profile-grid{grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:24px;align-items:stretch}
+.profile-preview,.profile-editor{border:1px solid #292f34;background:#111519;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.profile-preview{position:relative;top:auto;align-self:start;padding:0 24px 24px}
+.identity-card-top{margin:0 -24px 22px;padding:17px 22px;border-bottom:1px solid rgba(201,164,95,.22);background:#151a1e}
+.identity-card-brand strong{font:900 22px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#e6c783}
+.identity-card-label{font-size:8px;letter-spacing:1.5px;color:#8d999c}
+.identity-card-rule{margin-bottom:22px}
+.profile-preview .avatar-wrap{width:112px;height:112px;border-radius:50%;margin:8px auto 16px}
+.profile-preview h2{font:800 26px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.preview-bio{font-size:11px;color:#9ba6a8}
+.profile-preview .preview-divider{margin:20px 0 17px;background:#30373c}
+.profile-preview .panel-kicker{font-size:8px;letter-spacing:1.6px}
+.profile-preview .preview-socials a,.profile-preview .preview-socials span{padding:10px;border:1px solid #293136;background:#0c1115;font-size:9px}
+.member-since{border-color:#30373c}
+.identity-card-footer{border-color:#30373c}
+.identity-card-footer strong{font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:1.2px}
+.profile-editor{padding:clamp(22px,3vw,34px)}
+.profile-editor:before{height:2px}
+.editor-heading{padding-bottom:18px;border-bottom:1px solid #2a3035}
+.editor-heading h2{font:800 28px 'Barlow Condensed',sans-serif;letter-spacing:.8px;margin:0}
+.editor-heading .panel-kicker{margin:0 0 7px}
+.profile-edit,.profile-save{min-height:42px;padding:12px 17px;font-size:9px;letter-spacing:1px}
+.profile-message{margin:15px 0;color:#b9c1c1}
+.profile-view{gap:25px}
+.detail-group{border-color:#2b3237;padding-top:18px}
+.detail-heading{font-size:8px;letter-spacing:1.8px;color:#c9a45f}
+.detail-row{min-height:48px;border-color:rgba(255,255,255,.065)}
+.detail-row>span{font-size:8px;letter-spacing:1.2px;color:#879295}
+.detail-row>strong,.detail-row>p,.detail-link{font-size:11px;color:#e3e5df}
+.detail-link{color:#d6b66e}
+.directory-preferences{border:1px solid #34302a;background:rgba(201,164,95,.045);padding:18px}
+.social-heading{border-color:#2b3237}
+.social-heading .panel-kicker{margin-bottom:6px}
+.social-heading h3{font:800 21px 'Barlow Condensed',sans-serif;letter-spacing:.6px}
+#profile-form label{font-size:8px;letter-spacing:1.3px;color:#c4cbca}
+#profile-form input,#profile-form textarea,#profile-form select{background:#090d11;border-color:#343b40;padding:13px 14px;font-size:12px}
+#profile-form input:focus,#profile-form textarea:focus,#profile-form select:focus{border-color:#c9a45f;box-shadow:0 0 0 2px rgba(201,164,95,.08)}
+.form-actions{border-color:#30373c}
+.profile-cancel{min-height:42px;padding:12px 17px}
+.profile-footnote{color:#687477;font-size:8px;letter-spacing:1.8px;margin-top:30px}
+@media(max-width:900px){.profile-grid{grid-template-columns:1fr}.profile-preview{position:relative;max-width:none}.profile-recruit-cta{grid-template-columns:1fr}.profile-recruit-copy>p:last-child{max-width:560px}}
+@media(max-width:560px){.profile-shell{width:calc(100% - 32px);padding-top:36px}.profile-heading{gap:15px}.profile-heading h1{font-size:clamp(43px,13vw,62px)}.profile-recruit-cta{padding:21px 18px}.profile-recruit-actions{grid-template-columns:1fr}.profile-recruit-button{min-height:82px}.profile-editor{padding:22px 17px}.detail-row{gap:6px}.detail-row>span{flex:auto}}
