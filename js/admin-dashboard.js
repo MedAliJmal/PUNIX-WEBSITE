@@ -22,10 +22,11 @@
   }
 
   function openSection(name) {
-    currentSection = ['members', 'teams', 'updates', 'tournaments', 'sponsors', 'support'].includes(name) ? name : 'overview';
+    currentSection = ['members', 'teams', 'recruitment', 'updates', 'tournaments', 'sponsors', 'support'].includes(name) ? name : 'overview';
     $('overview-section').hidden = currentSection !== 'overview';
     $('members-section').hidden = currentSection !== 'members';
     $('teams-section').hidden = currentSection !== 'teams';
+    $('recruitment-section').hidden = currentSection !== 'recruitment';
     $('updates-section').hidden = currentSection !== 'updates';
     $('tournaments-section').hidden = currentSection !== 'tournaments';
     $('sponsors-section').hidden = currentSection !== 'sponsors';
@@ -37,12 +38,14 @@
     });
     if (currentSection === 'members') history.replaceState(null, '', '#members');
     else if (currentSection === 'teams') history.replaceState(null, '', '#teams');
+    else if (currentSection === 'recruitment') history.replaceState(null, '', '#recruitment');
     else if (currentSection === 'updates') history.replaceState(null, '', '#updates');
     else if (currentSection === 'tournaments') history.replaceState(null, '', '#tournaments');
     else if (currentSection === 'sponsors') history.replaceState(null, '', '#sponsors');
     else if (currentSection === 'support') history.replaceState(null, '', '#support');
     else history.replaceState(null, '', '#overview');
     if (currentSection === 'members') loadMembers();
+    if (currentSection === 'recruitment') loadRecruitmentApplications();
     if (currentSection === 'updates') loadUpdates();
     if (currentSection === 'tournaments') { markTournamentEntriesSeen(); window.loadPunixTournamentsAdmin?.(); }
     if (currentSection === 'sponsors') loadSponsors();
@@ -623,6 +626,97 @@
     $('support-admin-message').textContent = 'Conversation permanently deleted. The user can start a new chat.';
   }
 
+
+  let recruitmentRows = [];
+  let recruitmentFilter = 'all';
+  const recruitmentDivisions = {
+    valorant_male_academy: 'Valorant · Male Academy',
+    valorant_male_main: 'Valorant · Male Main Team',
+    valorant_female_academy: 'Valorant · Female Academy',
+    staff: 'PUNIX Staff'
+  };
+  const recruitmentPositions = {
+    head_coach: 'Head Coach', assistant_coach: 'Assistant Coach', analyst: 'Analyst',
+    team_manager: 'Team Manager', performance_coach: 'Performance Coach',
+    scout: 'Scout / Talent Recruiter', social_media_manager: 'Social Media Manager',
+    content_creator: 'Content Creator', video_editor: 'Video Editor',
+    graphic_designer: 'Graphic Designer', community_manager: 'Community Manager'
+  };
+  function recruitmentCategory(row) { return row.division === 'staff' ? 'staff' : 'players'; }
+  function renderRecruitmentApplications() {
+    const target = $('admin-recruitment-list');
+    const search = ($('recruitment-search')?.value || '').trim().toLowerCase();
+    const counts = {
+      all: recruitmentRows.length,
+      players: recruitmentRows.filter(r => recruitmentCategory(r) === 'players').length,
+      staff: recruitmentRows.filter(r => recruitmentCategory(r) === 'staff').length,
+      pending: recruitmentRows.filter(r => r.status === 'pending').length,
+      reviewing: recruitmentRows.filter(r => r.status === 'reviewing').length,
+      interview: recruitmentRows.filter(r => r.status === 'interview').length,
+      accepted: recruitmentRows.filter(r => r.status === 'accepted').length,
+      rejected: recruitmentRows.filter(r => r.status === 'rejected').length
+    };
+    document.querySelectorAll('[data-recruit-filter]').forEach(button => {
+      const key = button.dataset.recruitFilter;
+      button.setAttribute('aria-pressed', String(key === recruitmentFilter));
+      const count = button.querySelector('[data-recruit-count]');
+      if (count) count.textContent = counts[key] ?? 0;
+    });
+    const rows = recruitmentRows.filter(row => {
+      const matchesFilter = recruitmentFilter === 'all' ||
+        recruitmentFilter === recruitmentCategory(row) || recruitmentFilter === row.status;
+      const haystack = [row.applicant_name,row.riot_id,row.division,row.staff_position,row.game_role,row.current_rank,row.peak_rank,row.motivation].join(' ').toLowerCase();
+      return matchesFilter && haystack.includes(search);
+    });
+    $('recruitment-result-count').textContent = 'SHOWING ' + rows.length + ' OF ' + recruitmentRows.length;
+    if (!rows.length) { target.innerHTML = '<p class="pnx-recent-empty">No applications match this filter.</p>'; return; }
+    target.innerHTML = rows.map(row => {
+      const date = row.created_at ? new Date(row.created_at).toLocaleString() : '—';
+      const staff = row.division === 'staff';
+      const details = row.application_details && typeof row.application_details === 'object' ? row.application_details : {};
+      const fields = staff
+        ? [['Position', recruitmentPositions[row.staff_position] || row.staff_position], ...Object.entries(details)]
+        : [['Riot ID',row.riot_id],['Age',row.age],['Gender',row.gender],['Main role',row.game_role],['Current rank',row.current_rank],['Peak rank',row.peak_rank]];
+      const detailHtml = fields.filter(([,v]) => v !== null && v !== undefined && String(v).trim() !== '').map(([k,v]) => '<p><b>'+escapeHtml(String(k).replace(/_/g,' '))+':</b> '+escapeHtml(String(v))+'</p>').join('');
+      const portfolio = row.portfolio_url && /^https:\/\//i.test(row.portfolio_url) ? '<a class="pnx-recruit-link" href="'+escapeHtml(row.portfolio_url)+'" target="_blank" rel="noopener noreferrer">OPEN PORTFOLIO ↗</a>' : '';
+      return '<article class="pnx-admin-member-card pnx-admin-recruit-card" data-recruit-id="'+escapeHtml(row.id)+'"><div class="pnx-admin-member-info"><span class="pnx-admin-member-status status-'+escapeHtml(row.status)+'">'+escapeHtml(row.status.toUpperCase())+'</span><h3>'+escapeHtml(row.applicant_name || 'PUNIX Applicant')+'</h3><p>'+escapeHtml(recruitmentDivisions[row.division] || row.division)+' · '+escapeHtml(staff ? (recruitmentPositions[row.staff_position] || row.staff_position || 'Staff') : 'Player')+'</p><small>SUBMITTED '+escapeHtml(date)+'</small><div class="pnx-recruit-details">'+detailHtml+'</div><p><b>Experience:</b> '+escapeHtml(row.experience || 'Not provided')+'</p><p><b>Availability:</b> '+escapeHtml(row.availability || 'Not provided')+'</p><p><b>Motivation:</b> '+escapeHtml(row.motivation || '')+'</p>'+portfolio+'</div><div class="pnx-admin-member-actions"><label>APPLICATION STATUS<select data-recruit-status><option value="pending" '+(row.status==='pending'?'selected':'')+'>Pending</option><option value="reviewing" '+(row.status==='reviewing'?'selected':'')+'>Reviewing</option><option value="interview" '+(row.status==='interview'?'selected':'')+'>Interview</option><option value="accepted" '+(row.status==='accepted'?'selected':'')+'>Accepted</option><option value="rejected" '+(row.status==='rejected'?'selected':'')+'>Rejected</option></select></label><label>INTERNAL ADMIN NOTES<textarea data-recruit-notes rows="3" maxlength="1500" placeholder="Private notes for the PUNIX team…">'+escapeHtml(row.admin_notes || '')+'</textarea></label><button type="button" data-save-recruit class="button">SAVE REVIEW</button></div></article>';
+    }).join('');
+    target.querySelectorAll('[data-save-recruit]').forEach(button => button.addEventListener('click', async () => {
+      const card = button.closest('[data-recruit-id]');
+      const id = card?.dataset.recruitId;
+      const status = card?.querySelector('[data-recruit-status]')?.value;
+      const notes = card?.querySelector('[data-recruit-notes]')?.value.trim() || null;
+      if (!id || !['pending','reviewing','interview','accepted','rejected'].includes(status)) return;
+      if (status === 'rejected' && !confirm('Mark this application as rejected?')) return;
+      button.disabled = true;
+      $('recruitment-admin-message').textContent = 'Saving application review…';
+      const { error } = await db.from('recruitment_applications').update({
+        status, admin_notes: notes, reviewed_by: supportAdminUserId,
+        reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString()
+      }).eq('id', id);
+      button.disabled = false;
+      if (error) { $('recruitment-admin-message').textContent = 'Could not save review: ' + error.message; return; }
+      $('recruitment-admin-message').textContent = 'Application review saved.';
+      await loadRecruitmentApplications();
+    }));
+  }
+  async function loadRecruitmentApplications() {
+    const target = $('admin-recruitment-list');
+    target.innerHTML = '<p class="pnx-recent-empty">Loading applications…</p>';
+    $('recruitment-admin-message').textContent = 'Retrieving player and staff applications…';
+    const { data, error } = await db.from('recruitment_applications')
+      .select('id,user_id,division,applicant_name,riot_id,age,gender,game_role,current_rank,peak_rank,experience,availability,staff_position,portfolio_url,application_details,motivation,status,admin_notes,created_at')
+      .order('created_at', { ascending: false }).limit(300);
+    if (error) {
+      target.innerHTML = '<p class="pnx-recent-empty">Could not load applications. Check that the recruitment SQL migration has been applied and admin access is configured.</p>';
+      $('recruitment-admin-message').textContent = 'Recruitment queue unavailable: ' + error.message;
+      return;
+    }
+    recruitmentRows = data || [];
+    $('recruitment-admin-message').textContent = recruitmentRows.length + ' applications · ' + recruitmentRows.filter(r => r.status === 'pending').length + ' pending review.';
+    renderRecruitmentApplications();
+  }
+
   async function boot() {
     try {
       const { data: { session }, error: sessionError } = await db.auth.getSession();
@@ -669,6 +763,9 @@
       clearUpdateForm();
       $('refresh-stats').addEventListener('click', loadStats);
       $('refresh-members').addEventListener('click', loadMembers);
+      $('refresh-recruitment').addEventListener('click', loadRecruitmentApplications);
+      $('recruitment-search').addEventListener('input', renderRecruitmentApplications);
+      document.querySelectorAll('[data-recruit-filter]').forEach(button => button.addEventListener('click', () => { recruitmentFilter = button.dataset.recruitFilter || 'all'; renderRecruitmentApplications(); }));
       $('member-account-search').addEventListener('input', renderMemberAccounts);
       document.querySelectorAll('[data-membership-filter]').forEach(button => {
         button.addEventListener('click', () => {
@@ -677,7 +774,7 @@
         });
       });
       window.PUNIX_OPEN_SUPPORT_INBOX = () => openSection('support');
-      const initial = location.hash === '#members' ? 'members' : location.hash === '#teams' ? 'teams' : location.hash === '#updates' ? 'updates' : location.hash === '#tournaments' ? 'tournaments' : location.hash === '#sponsors' ? 'sponsors' : location.hash === '#support' ? 'support' : 'overview';
+      const initial = location.hash === '#members' ? 'members' : location.hash === '#teams' ? 'teams' : location.hash === '#recruitment' ? 'recruitment' : location.hash === '#updates' ? 'updates' : location.hash === '#tournaments' ? 'tournaments' : location.hash === '#sponsors' ? 'sponsors' : location.hash === '#support' ? 'support' : 'overview';
       openSection(initial);
       await loadSupportConversations();
       await loadStats();
