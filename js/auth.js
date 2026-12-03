@@ -6,7 +6,8 @@
   const googleButton = document.querySelector('#google-auth');
   const captchaBox = document.querySelector('#turnstile-container');
   const redirectParam = new URLSearchParams(window.location.search).get('redirect');
-  const allowedRedirect = redirectParam && /^(tournaments|recruitment)\.html(?:[?#].*)?$/.test(redirectParam) ? redirectParam : null;\n  const postAuthUrl = allowedRedirect ? new URL(allowedRedirect, window.location.origin + '/').href : new URL('profile.html', window.location.href).href;
+  const allowedRedirect = redirectParam && /^(tournaments|recruitment)\.html(?:[?#].*)?$/.test(redirectParam) ? redirectParam : null;
+  const postAuthUrl = allowedRedirect ? new URL(allowedRedirect, window.location.origin + '/').href : new URL('profile.html', window.location.href).href;
   if (!window.supabase || !config || !config.url?.startsWith('https://') || config.url.includes('YOUR_PROJECT') || !config.publishableKey || config.publishableKey.includes('YOUR_')) {
     message.textContent = 'Setup required: check your Supabase URL and publishable key in js/supabase-config.js.';
     message.classList.add('error'); form.querySelectorAll('input,button').forEach(el => el.disabled = true); return;
