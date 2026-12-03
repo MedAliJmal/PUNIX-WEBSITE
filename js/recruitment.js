@@ -38,7 +38,7 @@
  document.querySelectorAll('[data-application-type]').forEach(button=>button.addEventListener('click',()=>{$('division').value=button.dataset.applicationType==='staff'?'staff':'valorant_male_academy';updateDivision();$('division').focus();}));
  $('division').addEventListener('change',updateDivision);
  $('staff-position').addEventListener('change',renderStaffDetails);
- db.auth.getSession().then(async({data,error})=>{user=data?.session?.user||null;if(error||!user){state.textContent='Sign in to your PUNIX account to apply.';signin.hidden=false;return;}state.textContent='SIGNED IN · '+(user.email||'PUNIX MEMBER');form.hidden=false;await loadApplications();});
+ db.auth.getSession().then(async({data,error})=>{user=data?.session?.user||null;if(error||!user){state.textContent='Sign in to your PUNIX account to apply.';signin.hidden=false;return;}state.textContent='SIGNED IN · '+(user.email||'PUNIX MEMBER');form.hidden=false;const requestedType=new URLSearchParams(window.location.search).get('apply');if(requestedType==='staff')$('division').value='staff';else $('division').value='valorant_male_academy';updateDivision();await loadApplications();});
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!user){say('Please sign in before applying.',true);return;}
   const division=$('division').value,staff=division==='staff';
