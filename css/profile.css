@@ -149,3 +149,18 @@
   color:#7f898e;
 }
 
+
+
+/* Member dashboard recruitment entry point */
+.profile-recruit-cta{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;margin:0 0 24px;padding:24px;border:1px solid rgba(201,164,91,.34);background:linear-gradient(110deg,rgba(201,164,91,.09),rgba(17,21,26,.96) 48%);position:relative}
+.profile-recruit-cta:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.profile-recruit-copy .panel-kicker{margin-bottom:10px}
+.profile-recruit-copy h2{font:900 clamp(23px,3vw,32px)/1 var(--font-display);margin:0 0 9px;color:#f1f0e9}
+.profile-recruit-copy>p:last-child{margin:0;color:#aeb8bc;font-size:11px;line-height:1.7}
+.profile-recruit-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profile-recruit-button{min-height:94px;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:16px;border:1px solid rgba(255,255,255,.15);background:#0a0e12;text-decoration:none;transition:.2s}
+.profile-recruit-button span{font-size:9px;font-weight:800;letter-spacing:1.4px;color:var(--gold-bright)}
+.profile-recruit-button strong{font-size:13px;letter-spacing:.4px;color:#f1f0e9}
+.profile-recruit-button:hover{border-color:var(--gold);background:rgba(201,164,91,.08);transform:translateY(-2px)}
+@media(max-width:760px){.profile-recruit-cta{grid-template-columns:1fr}.profile-recruit-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.profile-recruit-actions{grid-template-columns:1fr}.profile-recruit-button{min-height:78px}}
