@@ -10,3 +10,69 @@
 .recruit-choice-btn small{font:500 11px/1.5 Inter,Arial,sans-serif;color:#9ba5a4}
 .recruit-choice-btn:hover,.recruit-choice-btn.is-active{border-color:#c4a56b;background:rgba(196,165,107,.09)}
 @media(max-width:520px){.recruit-choice{grid-template-columns:1fr}.recruit-choice-btn{padding:15px}}
+
+
+/* PUNIX application path selector — explicit reset prevents browser-default button rendering */
+#recruit-form .recruit-choice{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+  margin:0 0 28px !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn{
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:154px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  gap:10px !important;
+  padding:22px !important;
+  margin:0 !important;
+  white-space:normal !important;
+  text-align:left !important;
+  color:#f2f0e9 !important;
+  background:#0a0d11 !important;
+  border:1px solid #343a40 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  cursor:pointer !important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn span{
+  display:block !important;
+  font:800 10px/1.3 Inter,Arial,sans-serif !important;
+  letter-spacing:.18em !important;
+  color:#c9a45f !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn strong{
+  display:block !important;
+  font:900 21px/1.1 Inter,Arial,sans-serif !important;
+  letter-spacing:.015em !important;
+  color:#f4f1e9 !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn small{
+  display:block !important;
+  font:500 12px/1.5 Inter,Arial,sans-serif !important;
+  color:#aeb3b8 !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn:hover,
+#recruit-form .recruit-choice > button.recruit-choice-btn.is-active{
+  border-color:#c9a45f !important;
+  background:linear-gradient(115deg,rgba(201,164,95,.16),rgba(201,164,95,.035)) !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn.is-active{
+  box-shadow:inset 3px 0 0 #c9a45f !important;
+}
+#recruit-form .recruit-choice > button.recruit-choice-btn:focus-visible{
+  outline:2px solid #c9a45f !important;
+  outline-offset:3px !important;
+}
+#recruit-form > label:first-of-type{margin-top:0 !important}
+@media(max-width:520px){
+  #recruit-form .recruit-choice{grid-template-columns:1fr !important}
+  #recruit-form .recruit-choice > button.recruit-choice-btn{min-height:124px !important}
+}
