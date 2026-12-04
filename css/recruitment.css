@@ -137,3 +137,15 @@
 #recruit-message{font-size:11px;line-height:1.6;margin:12px 0 0}
 @media(max-width:900px){.recruit-layout{grid-template-columns:1fr;gap:24px}.recruit-intro{position:static}.recruit-divisions{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.recruit-shell{padding:30px 16px 65px}.recruit-hero{padding:38px 0 30px}.recruit-hero h1{font-size:clamp(48px,13vw,70px)}.recruit-layout{padding-top:28px}.recruit-divisions{grid-template-columns:1fr}.recruit-form-panel{padding:18px 15px}.recruit-choice{grid-template-columns:1fr}.recruit-grid{grid-template-columns:1fr}#player-fields,#staff-fields{padding:14px}}
+
+
+/* Recruitment hero title — use the official PUNIX display typeface */
+.recruit-hero h1{
+  font-family:var(--font-display) !important;
+  font-weight:900 !important;
+  font-stretch:condensed;
+  letter-spacing:-.045em !important;
+  line-height:.9 !important;
+  text-transform:uppercase;
+}
+.recruit-hero h1 span{font-family:inherit !important}
