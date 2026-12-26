@@ -1,12 +1,19 @@
 {
   "source": "https://esports.tunesf.com/blog",
-  "updated_at": "2026-12-25T18:51:13.526851+00:00",
+  "updated_at": "2026-12-26T06:15:38.888079+00:00",
   "articles": [
     {
       "title": "Tunisia takes part in key international and continental esports meetings in Indonesia",
       "description": "TUNESF NEWS Dec 20, 2026 Tunisia takes part in key international and continental esports meetings in Indonesia",
       "url": "https://esports.tunesf.com/blog/post/tunisia-takes-part-in-key-international-and-continental-esports-meetings-in-indonesia",
       "date": "2026-12-20",
+      "image": ""
+    },
+    {
+      "title": "Ayoub Wanessi's WEC 2026 Run Comes to an End in the Round of 64",
+      "description": "TUNESF NEWS Dec 17, 2026 Ayoub Wanessi's WEC 2026 Run Comes to an End in the Round of 64",
+      "url": "https://esports.tunesf.com/blog/post/ayoub-wanessis-wec-2026-run-comes-to-an-end-in-the-round-of-64",
+      "date": "2026-12-17",
       "image": ""
     },
     {
@@ -35,13 +42,6 @@
       "description": "Tunisia is taking another major step forward in the regional esports scene with its participation in the Arabian Regional Championship",
       "url": "https://esports.tunesf.com/blog/post/tunisia-set-to-compete-in-the-arabian-regional-championship",
       "date": "2026-10-02",
-      "image": ""
-    },
-    {
-      "title": "TESL 2026: TND 50,000 in Total Prize Money Announced",
-      "description": "The Tunisian esports scene is gearing up for an exciting new season as TESL 2026 prepares to bring together the country’s top esports talent.",
-      "url": "https://esports.tunesf.com/blog/post/tesl-2026-tnd-50000-in-total-prize-money-announced",
-      "date": "2026-09-30",
       "image": ""
     }
   ]
